@@ -1,0 +1,58 @@
+Informations supplémentaires
+
+Contient les réponses d'un dispositif multi-capteurs de gaz déployé sur le 
+terrain dans une ville italienne. Les moyennes horaires des réponses sont 
+enregistrées ainsi que les concentrations de gaz de référence provenant 
+d'un analyseur certifié.
+
+L'ensemble de données contient 9358 instances de réponses moyennées par heure 
+provenant d'un réseau de 5 capteurs chimiques à oxyde métallique intégrés dans 
+un appareil multisenseur chimique de qualité de l'air. L'appareil était situé 
+sur le terrain dans une zone très polluée, au niveau de la route, dans une ville
+italienne.
+
+Les données ont été enregistrées de mars 2004 à février 2005 (soit un an), 
+ce qui représente les plus longs enregistrements disponibles gratuitement de
+réponses de capteurs chimiques de qualité de l'air déployés sur le terrain.
+
+Les concentrations horaires moyennes de référence pour le CO, les hydrocarbures 
+non méthaniques, le benzène, les oxydes d'azote totaux (NOx) et le dioxyde 
+d'azote (NO2) ont été fournies par un analyseur certifié de référence situé au 
+même endroit.
+
+Des signes de sensibilités croisées ainsi que des dérives de concept et de 
+capteur sont présents, comme le décrivent De Vito et al., Sens. And Act. B, 
+Vol. 129,2,2008 (citation requise), ce qui peut nuire aux capacités d'estimation
+des concentrations par les capteurs.
+
+Les valeurs manquantes sont indiquées par la valeur « -200 ».
+
+
+
+
+
+
+
+
+
+
+
+
+
+| Variable Name   | Role    | Type        | Description                                                                                            | Units        | Missing Values |
+|-----------------|---------|-------------|--------------------------------------------------------------------------------------------------------|--------------|----------------|
+| Date            | Feature | Date        |                                                                                                        |              | no             |
+| Time            | Feature | Categorical |                                                                                                        |              | no             |
+| CO(GT)          | Feature | Integer     | True hourly averaged concentration CO in mg/m^3 (reference analyzer)                                   | mg/m^3       | no             |
+| PT08.S1(CO)     | Feature | Categorical | hourly averaged sensor response (nominally CO targeted)                                                |              | no             |
+| NMHC(GT)        | Feature | Integer     | True hourly averaged overall Non Metanic HydroCarbons concentration in microg/m^3 (reference analyzer) | microg/m^3   | no             |
+| C6H6(GT)        | Feature | Continuous  | True hourly averaged Benzene concentration in microg/m^3 (reference analyzer)                          | microg/m^3   | no             |
+| PT08.S2(NMHC)   | Feature | Categorical | hourly averaged sensor response (nominally NMHC targeted)                                              |              | no             |
+| NOx(GT)         | Feature | Integer     | True hourly averaged NOx concentration in ppb (reference analyzer)                                     | ppb          | no             |
+| PT08.S3(NOx)    | Feature | Categorical | hourly averaged sensor response (nominally NOx targeted)                                               |              | no             |
+| NO2(GT)         | Feature | Integer     | True hourly averaged NO2 concentration in microg/m^3 (reference analyzer)                              | microg/m^3   | no             |
+| PT08.S4(NO2)    | Feature | Categorical | hourly averaged sensor response (nominally NO2 targeted)                                               |              | no             |
+| PT08.S5(O3)     | Feature | Categorical | hourly averaged sensor response (nominally O3 targeted)                                                |              | no             |
+| T               | Feature | Continuous  | Temperature                                                                                            | °C           | no             |
+| RH              | Feature | Continuous  | Relative Humidity                                                                                      | %            | no             |
+| AH              | Feature | Continuous  | Absolute Humidity                                                                                      |              | no             |

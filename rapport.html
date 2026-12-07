@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="OZA Marie-Michel">
+
+<title>Projet</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="rapport_files/libs/clipboard/clipboard.min.js"></script>
+<script src="rapport_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="rapport_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="rapport_files/libs/quarto-html/popper.min.js"></script>
+<script src="rapport_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="rapport_files/libs/quarto-html/anchor.min.js"></script>
+<link href="rapport_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="rapport_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="rapport_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="rapport_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="rapport_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table des matières</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs"><span class="header-section-number">1</span> Objectifs</a></li>
+  <li><a href="#sec-info-base" id="toc-sec-info-base" class="nav-link" data-scroll-target="#sec-info-base"><span class="header-section-number">2</span> Informations sur la base de données</a></li>
+  <li><a href="#packages-r-utilisées" id="toc-packages-r-utilisées" class="nav-link" data-scroll-target="#packages-r-utilisées"><span class="header-section-number">3</span> Packages R utilisées</a></li>
+  <li><a href="#importation-des-données-et-aperçu" id="toc-importation-des-données-et-aperçu" class="nav-link" data-scroll-target="#importation-des-données-et-aperçu"><span class="header-section-number">4</span> Importation des données et aperçu</a></li>
+  <li><a href="#première-inspection" id="toc-première-inspection" class="nav-link" data-scroll-target="#première-inspection"><span class="header-section-number">5</span> Première inspection</a></li>
+  <li><a href="#nettoyage" id="toc-nettoyage" class="nav-link" data-scroll-target="#nettoyage"><span class="header-section-number">6</span> Nettoyage</a></li>
+  <li><a href="#création-de-la-variable-datetime" id="toc-création-de-la-variable-datetime" class="nav-link" data-scroll-target="#création-de-la-variable-datetime"><span class="header-section-number">7</span> Création de la variable «datetime»</a>
+  <ul>
+  <li><a href="#aperçu-avant-corrections-des-types-et-création-de-la-variable-datetime" id="toc-aperçu-avant-corrections-des-types-et-création-de-la-variable-datetime" class="nav-link" data-scroll-target="#aperçu-avant-corrections-des-types-et-création-de-la-variable-datetime"><span class="header-section-number">7.1</span> Aperçu avant corrections des types et création de la variable <strong>«datetime»</strong></a></li>
+  <li><a href="#aperçu-des-données-après-corrections-des-types-et-création-de-la-variable-datetime" id="toc-aperçu-des-données-après-corrections-des-types-et-création-de-la-variable-datetime" class="nav-link" data-scroll-target="#aperçu-des-données-après-corrections-des-types-et-création-de-la-variable-datetime"><span class="header-section-number">7.2</span> Aperçu des données après corrections des types et création de la variable <strong>«datetime»</strong></a></li>
+  </ul></li>
+  <li><a href="#quelques-indicateurs-statistiques" id="toc-quelques-indicateurs-statistiques" class="nav-link" data-scroll-target="#quelques-indicateurs-statistiques"><span class="header-section-number">8</span> Quelques indicateurs statistiques</a></li>
+  <li><a href="#évolution-temporelle-des-polluants" id="toc-évolution-temporelle-des-polluants" class="nav-link" data-scroll-target="#évolution-temporelle-des-polluants"><span class="header-section-number">9</span> Évolution temporelle des polluants</a>
+  <ul>
+  <li><a href="#évolution-horaire-moyenne-des-polluants" id="toc-évolution-horaire-moyenne-des-polluants" class="nav-link" data-scroll-target="#évolution-horaire-moyenne-des-polluants"><span class="header-section-number">9.1</span> Évolution horaire moyenne des polluants</a>
+  <ul class="collapse">
+  <li><a href="#évolution-horaire-moyenne-du-co" id="toc-évolution-horaire-moyenne-du-co" class="nav-link" data-scroll-target="#évolution-horaire-moyenne-du-co"><span class="header-section-number">9.1.1</span> Évolution horaire moyenne du CO</a></li>
+  <li><a href="#évolution-horaire-moyenne-du-no2" id="toc-évolution-horaire-moyenne-du-no2" class="nav-link" data-scroll-target="#évolution-horaire-moyenne-du-no2"><span class="header-section-number">9.1.2</span> Évolution horaire moyenne du NO2</a></li>
+  <li><a href="#évolution-horaire-moyenne-de-c6h6" id="toc-évolution-horaire-moyenne-de-c6h6" class="nav-link" data-scroll-target="#évolution-horaire-moyenne-de-c6h6"><span class="header-section-number">9.1.3</span> Évolution horaire moyenne de C6H6</a></li>
+  <li><a href="#évolution-horaire-moyenne-des-nox" id="toc-évolution-horaire-moyenne-des-nox" class="nav-link" data-scroll-target="#évolution-horaire-moyenne-des-nox"><span class="header-section-number">9.1.4</span> Évolution horaire moyenne des NOx</a></li>
+  </ul></li>
+  <li><a href="#évolution-journalière-moyenne-des-polluants" id="toc-évolution-journalière-moyenne-des-polluants" class="nav-link" data-scroll-target="#évolution-journalière-moyenne-des-polluants"><span class="header-section-number">9.2</span> Évolution journalière moyenne des polluants</a>
+  <ul class="collapse">
+  <li><a href="#évolution-journalière-moyenne-du-co" id="toc-évolution-journalière-moyenne-du-co" class="nav-link" data-scroll-target="#évolution-journalière-moyenne-du-co"><span class="header-section-number">9.2.1</span> Évolution journalière moyenne du CO</a></li>
+  <li><a href="#évolution-journalière-moyenne-du-no2" id="toc-évolution-journalière-moyenne-du-no2" class="nav-link" data-scroll-target="#évolution-journalière-moyenne-du-no2"><span class="header-section-number">9.2.2</span> Évolution journalière moyenne du NO2</a></li>
+  <li><a href="#évolution-journalière-moyenne-du-c6h6" id="toc-évolution-journalière-moyenne-du-c6h6" class="nav-link" data-scroll-target="#évolution-journalière-moyenne-du-c6h6"><span class="header-section-number">9.2.3</span> Évolution journalière moyenne du C6H6</a></li>
+  <li><a href="#évolution-journalière-moyenne-des-nox" id="toc-évolution-journalière-moyenne-des-nox" class="nav-link" data-scroll-target="#évolution-journalière-moyenne-des-nox"><span class="header-section-number">9.2.4</span> Évolution journalière moyenne des NOx</a></li>
+  </ul></li>
+  <li><a href="#évolution-mensuelle-moyenne-des-polluants" id="toc-évolution-mensuelle-moyenne-des-polluants" class="nav-link" data-scroll-target="#évolution-mensuelle-moyenne-des-polluants"><span class="header-section-number">9.3</span> Évolution mensuelle moyenne des polluants</a>
+  <ul class="collapse">
+  <li><a href="#évolution-mensuelle-moyenne-du-co" id="toc-évolution-mensuelle-moyenne-du-co" class="nav-link" data-scroll-target="#évolution-mensuelle-moyenne-du-co"><span class="header-section-number">9.3.1</span> Évolution mensuelle moyenne du CO</a></li>
+  <li><a href="#évolution-mensuelle-moyenne-du-no2" id="toc-évolution-mensuelle-moyenne-du-no2" class="nav-link" data-scroll-target="#évolution-mensuelle-moyenne-du-no2"><span class="header-section-number">9.3.2</span> Évolution mensuelle moyenne du NO2</a></li>
+  <li><a href="#évolution-mensuelle-moyenne-du-c6h6" id="toc-évolution-mensuelle-moyenne-du-c6h6" class="nav-link" data-scroll-target="#évolution-mensuelle-moyenne-du-c6h6"><span class="header-section-number">9.3.3</span> Évolution mensuelle moyenne du C6H6</a></li>
+  <li><a href="#évolution-mensuelle-moyenne-du-nox" id="toc-évolution-mensuelle-moyenne-du-nox" class="nav-link" data-scroll-target="#évolution-mensuelle-moyenne-du-nox"><span class="header-section-number">9.3.4</span> Évolution mensuelle moyenne du NOx</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#comparaisons-des-concentrations-des-polluants-selon-différentes-périodes" id="toc-comparaisons-des-concentrations-des-polluants-selon-différentes-périodes" class="nav-link" data-scroll-target="#comparaisons-des-concentrations-des-polluants-selon-différentes-périodes"><span class="header-section-number">10</span> Comparaisons des concentrations des polluants selon différentes périodes</a>
+  <ul>
+  <li><a href="#jours-ouvrables-vs-week-end" id="toc-jours-ouvrables-vs-week-end" class="nav-link" data-scroll-target="#jours-ouvrables-vs-week-end"><span class="header-section-number">10.1</span> Jours ouvrables vs week-end</a></li>
+  <li><a href="#jour-vs-nuit" id="toc-jour-vs-nuit" class="nav-link" data-scroll-target="#jour-vs-nuit"><span class="header-section-number">10.2</span> Jour vs nuit</a></li>
+  </ul></li>
+  <li><a href="#synthèse" id="toc-synthèse" class="nav-link" data-scroll-target="#synthèse"><span class="header-section-number">11</span> Synthèse</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Projet</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>OZA Marie-Michel </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="page-break-after: always;"></div>
+<section id="objectifs" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objectifs</h1>
+<p>Produire une <strong>analyse descriptive</strong> de la qualité de l’air dans une ville italienne.</p>
+<p>Décrire l’évolution temporelle de la concentrations des polluants atmosphérique dans une ville italienne.</p>
+</section>
+<section id="sec-info-base" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Informations sur la base de données</h1>
+<p>Contient les réponses d’un dispositif multi-capteurs de gaz déployé sur le terrain dans une ville italienne. Les moyennes horaires des réponses sont enregistrées ainsi que les concentrations de gaz de référence provenant d’un analyseur certifié. L’ensemble de données contient 9358 lignes (soit 9357 observations et une ligne pour les noms des variables) de réponses moyennées par heure provenant d’un réseau de 5 capteurs chimiques à oxyde métallique intégrés dans un appareil multisenseur chimique de qualité de l’air. L’appareil était situé sur le terrain dans une zone très polluée, au niveau de la route, dans une ville italienne. Les données ont été enregistrées de mars 2004 à février 2005 (soit un an), ce qui représente les plus longs enregistrements disponibles gratuitement de réponses de capteurs chimiques de qualité de l’air déployés sur le terrain. Les concentrations horaires moyennes de référence pour le CO, les hydrocarbures non méthaniques, le benzène, les oxydes d’azote totaux (NOx) et le dioxyde d’azote (NO2) ont été fournies par un analyseur certifié de référence situé au même endroit. Les valeurs manquantes sont indiquées par la valeur « -200 ». (<a href="https://archive.ics.uci.edu/dataset/360/air+quality" class="uri">https://archive.ics.uci.edu/dataset/360/air+quality</a>)</p>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: le package 'tinytable' a été compilé avec la version R 4.6.2</code></pre>
+</div>
+<div id="tbl-variables" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Description des variables du jeu de données
+</figcaption>
+<div aria-describedby="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_608tjxdye531fn2gr2kx = TinyTable.createTableFunctions("tinytable_608tjxdye531fn2gr2kx");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '2', j: 3 }, { i: '4', j: 3 }, { i: '6', j: 3 }, { i: '8', j: 3 }, { i: '10', j: 3 }, { i: '12', j: 3 }, { i: '14', j: 3 } ], css_id: 'tinytable_css_9scuve2shs9uxyohhq8e',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '3', j: 3 }, { i: '5', j: 3 }, { i: '7', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '13', j: 3 }, { i: '15', j: 3 } ], css_id: 'tinytable_css_neerteu9pcrvncibpi2d',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_w6lqw3dr562e5sf7veo9',}, 
+          { positions: [ { i: '2', j: 2 }, { i: '4', j: 2 }, { i: '6', j: 2 }, { i: '8', j: 2 }, { i: '10', j: 2 }, { i: '12', j: 2 }, { i: '14', j: 2 } ], css_id: 'tinytable_css_hgx8tf0tmf86vdtj9oy4',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '15', j: 2 } ], css_id: 'tinytable_css_zjonw5uumfqi6ghqajpb',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_3rka0cz0d6jsdxcgfqw9',}, 
+          { positions: [ { i: '2', j: 1 }, { i: '4', j: 1 }, { i: '6', j: 1 }, { i: '8', j: 1 }, { i: '10', j: 1 }, { i: '12', j: 1 }, { i: '14', j: 1 } ], css_id: 'tinytable_css_wglcw582d5z3x99bkcd2',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '15', j: 1 } ], css_id: 'tinytable_css_pqutnecpl99rjpdj7zvk',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_gru5c4afhthzp4k68vag',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_608tjxdye531fn2gr2kx.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_9scuve2shs9uxyohhq8e, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_9scuve2shs9uxyohhq8e { width: 5%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_neerteu9pcrvncibpi2d, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_neerteu9pcrvncibpi2d { background-color: #ededed; width: 5%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_w6lqw3dr562e5sf7veo9, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_w6lqw3dr562e5sf7veo9 { font-weight: bold; width: 5%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_hgx8tf0tmf86vdtj9oy4, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_hgx8tf0tmf86vdtj9oy4 { width: 67%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_zjonw5uumfqi6ghqajpb, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_zjonw5uumfqi6ghqajpb { background-color: #ededed; width: 67%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_3rka0cz0d6jsdxcgfqw9, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_3rka0cz0d6jsdxcgfqw9 { font-weight: bold; width: 67%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_wglcw582d5z3x99bkcd2, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_wglcw582d5z3x99bkcd2 { width: 28%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_pqutnecpl99rjpdj7zvk, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_pqutnecpl99rjpdj7zvk { background-color: #ededed; width: 28%; }
+    #tinytable_608tjxdye531fn2gr2kx td.tinytable_css_gru5c4afhthzp4k68vag, #tinytable_608tjxdye531fn2gr2kx th.tinytable_css_gru5c4afhthzp4k68vag { font-weight: bold; width: 28%; }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_608tjxdye531fn2gr2kx" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Nom de la variable</th>
+                <th scope="col" data-row="0" data-col="2">Description</th>
+                <th scope="col" data-row="0" data-col="3">Unités</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Date</td>
+                  <td data-row="1" data-col="2">Date de la mesure</td>
+                  <td data-row="1" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Time</td>
+                  <td data-row="2" data-col="2">Heure de la mesure</td>
+                  <td data-row="2" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">CO(GT)</td>
+                  <td data-row="3" data-col="2">Concentration horaire moyenne réelle de CO (analyseur de référence)</td>
+                  <td data-row="3" data-col="3">mg/m³</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">PT08.S1(CO)</td>
+                  <td data-row="4" data-col="2">Réponse horaire moyenne du capteur (ciblant nominalement le CO)</td>
+                  <td data-row="4" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">NMHC(GT)</td>
+                  <td data-row="5" data-col="2">Concentration horaire moyenne réelle globale d'hydrocarbures non méthaniques (analyseur de référence)</td>
+                  <td data-row="5" data-col="3">µg/m³</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">C6H6(GT)</td>
+                  <td data-row="6" data-col="2">Concentration horaire moyenne réelle de benzène (analyseur de référence)</td>
+                  <td data-row="6" data-col="3">µg/m³</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">PT08.S2(NMHC)</td>
+                  <td data-row="7" data-col="2">Réponse horaire moyenne du capteur (ciblant nominalement les NMHC)</td>
+                  <td data-row="7" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1">NOx(GT)</td>
+                  <td data-row="8" data-col="2">Concentration horaire moyenne réelle de NOx (analyseur de référence)</td>
+                  <td data-row="8" data-col="3">ppb</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">PT08.S3(NOx)</td>
+                  <td data-row="9" data-col="2">Réponse horaire moyenne du capteur (ciblant nominalement les NOx)</td>
+                  <td data-row="9" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1">NO2(GT)</td>
+                  <td data-row="10" data-col="2">Concentration horaire moyenne réelle de NO2 (analyseur de référence)</td>
+                  <td data-row="10" data-col="3">µg/m³</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">PT08.S4(NO2)</td>
+                  <td data-row="11" data-col="2">Réponse horaire moyenne du capteur (ciblant nominalement le NO2)</td>
+                  <td data-row="11" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">PT08.S5(O3)</td>
+                  <td data-row="12" data-col="2">Réponse horaire moyenne du capteur (ciblant nominalement l'O3)</td>
+                  <td data-row="12" data-col="3">-</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">T</td>
+                  <td data-row="13" data-col="2">Température</td>
+                  <td data-row="13" data-col="3">°C</td>
+                </tr>
+                <tr>
+                  <td data-row="14" data-col="1">RH</td>
+                  <td data-row="14" data-col="2">Humidité relative</td>
+                  <td data-row="14" data-col="3">%</td>
+                </tr>
+                <tr>
+                  <td data-row="15" data-col="1">AH</td>
+                  <td data-row="15" data-col="2">Humidité absolue</td>
+                  <td data-row="15" data-col="3">-</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="packages-r-utilisées" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Packages R utilisées</h1>
+<ul>
+<li><p>tibble</p></li>
+<li><p>tinytable</p></li>
+<li><p>here</p></li>
+<li><p>knitr</p></li>
+<li><p>tidyverse</p></li>
+<li><p>janitor</p></li>
+<li><p>DataExplorer</p></li>
+</ul>
+</section>
+<section id="importation-des-données-et-aperçu" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Importation des données et aperçu</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>donnees_brutes <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="fu">here</span>(<span class="st">"data/AirQualityUCI.csv"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(donnees_brutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Date     Time CO.GT. PT08.S1.CO. NMHC.GT. C6H6.GT. PT08.S2.NMHC.
+1 10/03/2004 18.00.00    2.6        1360      150     11.9          1046
+2 10/03/2004 19.00.00    2.0        1292      112      9.4           955
+3 10/03/2004 20.00.00    2.2        1402       88      9.0           939
+4 10/03/2004 21.00.00    2.2        1376       80      9.2           948
+5 10/03/2004 22.00.00    1.6        1272       51      6.5           836
+6 10/03/2004 23.00.00    1.2        1197       38      4.7           750
+  NOx.GT. PT08.S3.NOx. NO2.GT. PT08.S4.NO2. PT08.S5.O3.    T   RH     AH  X X.1
+1     166         1056     113         1692        1268 13.6 48.9 0.7578 NA  NA
+2     103         1174      92         1559         972 13.3 47.7 0.7255 NA  NA
+3     131         1140     114         1555        1074 11.9 54.0 0.7502 NA  NA
+4     172         1092     122         1584        1203 11.0 60.0 0.7867 NA  NA
+5     131         1205     116         1490        1110 11.2 59.6 0.7888 NA  NA
+6      89         1337      96         1393         949 11.2 59.2 0.7848 NA  NA</code></pre>
+</div>
+</div>
+</section>
+<section id="première-inspection" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Première inspection</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(donnees_brutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   9471 obs. of  17 variables:
+ $ Date         : chr  "10/03/2004" "10/03/2004" "10/03/2004" "10/03/2004" ...
+ $ Time         : chr  "18.00.00" "19.00.00" "20.00.00" "21.00.00" ...
+ $ CO.GT.       : num  2.6 2 2.2 2.2 1.6 1.2 1.2 1 0.9 0.6 ...
+ $ PT08.S1.CO.  : int  1360 1292 1402 1376 1272 1197 1185 1136 1094 1010 ...
+ $ NMHC.GT.     : int  150 112 88 80 51 38 31 31 24 19 ...
+ $ C6H6.GT.     : num  11.9 9.4 9 9.2 6.5 4.7 3.6 3.3 2.3 1.7 ...
+ $ PT08.S2.NMHC.: int  1046 955 939 948 836 750 690 672 609 561 ...
+ $ NOx.GT.      : int  166 103 131 172 131 89 62 62 45 -200 ...
+ $ PT08.S3.NOx. : int  1056 1174 1140 1092 1205 1337 1462 1453 1579 1705 ...
+ $ NO2.GT.      : int  113 92 114 122 116 96 77 76 60 -200 ...
+ $ PT08.S4.NO2. : int  1692 1559 1555 1584 1490 1393 1333 1333 1276 1235 ...
+ $ PT08.S5.O3.  : int  1268 972 1074 1203 1110 949 733 730 620 501 ...
+ $ T            : num  13.6 13.3 11.9 11 11.2 11.2 11.3 10.7 10.7 10.3 ...
+ $ RH           : num  48.9 47.7 54 60 59.6 59.2 56.8 60 59.7 60.2 ...
+ $ AH           : num  0.758 0.726 0.75 0.787 0.789 ...
+ $ X            : logi  NA NA NA NA NA NA ...
+ $ X.1          : logi  NA NA NA NA NA NA ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>La base de données importée comporte 9471 lignes et 17 colonnes</code></pre>
+</div>
+</div>
+<p>Les noms des colonnes/variables dans la base de données après importation ainsi que leur type (type de données dans R) sont présentés comme suit:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>        Variable    Type_R
+1           Date character
+2           Time character
+3         CO.GT.   numeric
+4    PT08.S1.CO.   integer
+5       NMHC.GT.   integer
+6       C6H6.GT.   numeric
+7  PT08.S2.NMHC.   integer
+8        NOx.GT.   integer
+9   PT08.S3.NOx.   integer
+10       NO2.GT.   integer
+11  PT08.S4.NO2.   integer
+12   PT08.S5.O3.   integer
+13             T   numeric
+14            RH   numeric
+15            AH   numeric
+16             X   logical
+17           X.1   logical</code></pre>
+</div>
+</div>
+</section>
+<section id="nettoyage" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Nettoyage</h1>
+<p>Deux colonnes vides sont présentes dans la base de données due à la présence de point-virgules inutiles dans le fichier CSV importé comme l’on peut le constater sur la <a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-1-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Visualisation du pourcentage de valeurs manquantes de chaque variable
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Les variables nommées X et X.1 ont donc été supprimées car elles sont vides. Le jeu de données comporte maintenant 15 variables.</p>
+<p><strong>Aperçu :</strong></p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>        Date     Time CO.GT. PT08.S1.CO. NMHC.GT. C6H6.GT. PT08.S2.NMHC.
+1 10/03/2004 18.00.00    2.6        1360      150     11.9          1046
+2 10/03/2004 19.00.00    2.0        1292      112      9.4           955
+3 10/03/2004 20.00.00    2.2        1402       88      9.0           939
+4 10/03/2004 21.00.00    2.2        1376       80      9.2           948
+5 10/03/2004 22.00.00    1.6        1272       51      6.5           836
+6 10/03/2004 23.00.00    1.2        1197       38      4.7           750
+  NOx.GT. PT08.S3.NOx. NO2.GT. PT08.S4.NO2. PT08.S5.O3.    T   RH     AH
+1     166         1056     113         1692        1268 13.6 48.9 0.7578
+2     103         1174      92         1559         972 13.3 47.7 0.7255
+3     131         1140     114         1555        1074 11.9 54.0 0.7502
+4     172         1092     122         1584        1203 11.0 60.0 0.7867
+5     131         1205     116         1490        1110 11.2 59.6 0.7888
+6      89         1337      96         1393         949 11.2 59.2 0.7848</code></pre>
+</div>
+</div>
+<p>Par ailleurs, selon les informations en lien avec le dataset UCI “Air Quality” (téléchargé via le lien <a href="https://archive.ics.uci.edu/dataset/360/air+quality,">https://archive.ics.uci.edu/dataset/360/air+quality</a>), la base de données contient 9357 lignes ou observations. Cependant, l’inspection de la structure de cette même base dans R montre que cette base de données contient 9471 observations. Cela est due à la présence de plusieurs « point-virgules » inutiles dans le fichier CSV importé. Les lignes supplémentaires retrouvées (soit 114) une fois la base importée dans R comportent ainsi des valeurs manquantes (NA). Étant donnée qu’elle ne devrait pas en réalité faire partie de la base de données, elles ont été supprimées.</p>
+<p>Afin de faciliter les analyses, les noms des variables ont été transformer pour faciliter leur utilisation dans R. Ils se présentent désormais comme suit:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>      Ancien_nom  Nouveau_nom
+1           Date         date
+2           Time         time
+3         CO.GT.        co_gt
+4    PT08.S1.CO.   pt08_s1_co
+5       NMHC.GT.      nmhc_gt
+6       C6H6.GT.      c6h6_gt
+7  PT08.S2.NMHC. pt08_s2_nmhc
+8        NOx.GT.      n_ox_gt
+9   PT08.S3.NOx. pt08_s3_n_ox
+10       NO2.GT.       no2_gt
+11  PT08.S4.NO2.  pt08_s4_no2
+12   PT08.S5.O3.   pt08_s5_o3
+13             T            t
+14            RH           rh
+15            AH           ah</code></pre>
+</div>
+</div>
+<p>Selon les informations à propos de la base de données, cette dernière contient 9357 lignes ou observations. Dans ce jeu de données les valeurs manquantes sont indiquées par la valeur « -200 » (voir <a href="#sec-info-base" class="quarto-xref">Section&nbsp;2</a>). Sur les 15 variables, 13 contiennent des valeurs «-200».</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>       Variable Nombre_de_valeurs_200
+1          date                     0
+2          time                     0
+3         co_gt                  1683
+4    pt08_s1_co                   366
+5       nmhc_gt                  8443
+6       c6h6_gt                   366
+7  pt08_s2_nmhc                   366
+8       n_ox_gt                  1639
+9  pt08_s3_n_ox                   366
+10       no2_gt                  1642
+11  pt08_s4_no2                   366
+12   pt08_s5_o3                   366
+13            t                   366
+14           rh                   366
+15           ah                   366</code></pre>
+</div>
+</div>
+<p>Nous visualiserons le pourcentage de valeurs manquantes par variable après conversion des valeurs <strong>«-200»</strong> en <strong>NA</strong> (voir <a href="#fig-2" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-2-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Visualisation du pourcentage de valeurs manquantes de chaque variable
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En raison de son fort pourcentage de valeurs manquantes, la variable <strong>«nmhc_gt»</strong> est la seule variable de polluant n’ayant pas été analysée.</p>
+</section>
+<section id="création-de-la-variable-datetime" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Création de la variable «datetime»</h1>
+<p>Par ailleurs, d’après l’analyse de la structure de la base de données, les variables <strong>«date»</strong> et <strong>«time»</strong> sont présentement de type <strong>«character»</strong> alors qu’elles devraient normalement respectivement être de types «Date» et <strong>«Period»</strong> afin de faciliter les analyses temporelles. Elles ont donc été converti respectivement en types <strong>«Date»</strong> et <strong>«Period»</strong>. Par ailleurs, une variable <strong>«datetime»</strong> a été créée et est issue de la combinaison entre les variables <strong>«date»</strong> et <strong>«time»</strong>.</p>
+<section id="aperçu-avant-corrections-des-types-et-création-de-la-variable-datetime" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="aperçu-avant-corrections-des-types-et-création-de-la-variable-datetime"><span class="header-section-number">7.1</span> Aperçu avant corrections des types et création de la variable <strong>«datetime»</strong></h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>        date     time
+1 10/03/2004 18.00.00
+2 10/03/2004 19.00.00
+3 10/03/2004 20.00.00
+4 10/03/2004 21.00.00
+5 10/03/2004 22.00.00
+6 10/03/2004 23.00.00</code></pre>
+</div>
+</div>
+</section>
+<section id="aperçu-des-données-après-corrections-des-types-et-création-de-la-variable-datetime" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="aperçu-des-données-après-corrections-des-types-et-création-de-la-variable-datetime"><span class="header-section-number">7.2</span> Aperçu des données après corrections des types et création de la variable <strong>«datetime»</strong></h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>        date      time            datetime
+1 2004-03-10 18H 0M 0S 2004-03-10 18:00:00
+2 2004-03-10 19H 0M 0S 2004-03-10 19:00:00
+3 2004-03-10 20H 0M 0S 2004-03-10 20:00:00
+4 2004-03-10 21H 0M 0S 2004-03-10 21:00:00
+5 2004-03-10 22H 0M 0S 2004-03-10 22:00:00
+6 2004-03-10 23H 0M 0S 2004-03-10 23:00:00</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="quelques-indicateurs-statistiques" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Quelques indicateurs statistiques</h1>
+<p>Les indicateurs statistiques concernées sont pour les variables quantitatives sont: le nombre de valeurs valides, le nombre de valeurs manquantes, la moyenne, la médiane, l’écart-type, le minimum et le maximum.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>             Nb_valide Nb_manquant Moyenne Mediane Ecart_type Minimum Maximum
+co_gt             7674        1683    2.15     1.8       1.45    0.10   11.90
+pt08_s1_co        8991         366 1099.83  1063.0     217.08  647.00 2040.00
+nmhc_gt            914        8443  218.81   150.0     204.46    7.00 1189.00
+c6h6_gt           8991         366   10.08     8.2       7.45    0.10   63.70
+pt08_s2_nmhc      8991         366  939.15   909.0     266.83  383.00 2214.00
+n_ox_gt           7718        1639  246.90   180.0     212.98    2.00 1479.00
+pt08_s3_n_ox      8991         366  835.49   806.0     256.82  322.00 2683.00
+no2_gt            7715        1642  113.09   109.0      48.37    2.00  340.00
+pt08_s4_no2       8991         366 1456.26  1463.0     346.21  551.00 2775.00
+pt08_s5_o3        8991         366 1022.91   963.0     398.48  221.00 2523.00
+t                 8991         366   18.32    17.8       8.83   -1.90   44.60
+rh                8991         366   49.23    49.6      17.32    9.20   88.70
+ah                8991         366    1.03     1.0       0.40    0.18    2.23</code></pre>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="évolution-temporelle-des-polluants" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Évolution temporelle des polluants</h1>
+<section id="évolution-horaire-moyenne-des-polluants" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="évolution-horaire-moyenne-des-polluants"><span class="header-section-number">9.1</span> Évolution horaire moyenne des polluants</h2>
+<section id="évolution-horaire-moyenne-du-co" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="évolution-horaire-moyenne-du-co"><span class="header-section-number">9.1.1</span> Évolution horaire moyenne du CO</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-3-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Évolution horaire moyenne de CO
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p>La concentration moyenne du CO (monoxyde de carbone) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.</p></li>
+<li><p>La concentration moyenne du CO (monoxyde de carbone) est particulièrement faible de 3h à 6h (<a href="#fig-3" class="quarto-xref">Figure&nbsp;3</a>).</p></li>
+</ul>
+</section>
+<section id="évolution-horaire-moyenne-du-no2" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="évolution-horaire-moyenne-du-no2"><span class="header-section-number">9.1.2</span> Évolution horaire moyenne du NO2</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-4-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Évolution horaire moyenne de NO2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p>La concentration moyenne du NO2 (dioxyde d’azote) présente deux pics: un en matinée aux environs de 9h-11h et un autre pic plus élevé aux environs de 18h-20h.</p></li>
+<li><p>La concentration moyenne du NO2 (dioxyde d’azote) est particulièrement faible de 4h à 5h (<a href="#fig-4" class="quarto-xref">Figure&nbsp;4</a>).</p></li>
+</ul>
+</section>
+<section id="évolution-horaire-moyenne-de-c6h6" class="level3" data-number="9.1.3">
+<h3 data-number="9.1.3" class="anchored" data-anchor-id="évolution-horaire-moyenne-de-c6h6"><span class="header-section-number">9.1.3</span> Évolution horaire moyenne de C6H6</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-5-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Évolution horaire moyenne de C6H6
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p>La concentration moyenne du C6H6 (benzène) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.</p></li>
+<li><p>La concentration moyenne du C6H6 (benzène) est particulièrement faible de 3h-5h (<a href="#fig-5" class="quarto-xref">Figure&nbsp;5</a>).</p></li>
+</ul>
+</section>
+<section id="évolution-horaire-moyenne-des-nox" class="level3" data-number="9.1.4">
+<h3 data-number="9.1.4" class="anchored" data-anchor-id="évolution-horaire-moyenne-des-nox"><span class="header-section-number">9.1.4</span> Évolution horaire moyenne des NOx</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-6-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Évolution horaire moyenne des NOx
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p>La concentration moyenne des NOx (oxydes d’azote) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.</p></li>
+<li><p>La concentration moyenne des NOx (oxydes d’azote) est particulièrement faible de 4h-5h (<a href="#fig-6" class="quarto-xref">Figure&nbsp;6</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="évolution-journalière-moyenne-des-polluants" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="évolution-journalière-moyenne-des-polluants"><span class="header-section-number">9.2</span> Évolution journalière moyenne des polluants</h2>
+<section id="évolution-journalière-moyenne-du-co" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="évolution-journalière-moyenne-du-co"><span class="header-section-number">9.2.1</span> Évolution journalière moyenne du CO</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-7-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Évolution journalière moyenne de CO
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du CO (monoxyde de carbone) est plus élevée le Vendredi et l’est moins le Dimanche (<a href="#fig-7" class="quarto-xref">Figure&nbsp;7</a>).</li>
+</ul>
+</section>
+<section id="évolution-journalière-moyenne-du-no2" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="évolution-journalière-moyenne-du-no2"><span class="header-section-number">9.2.2</span> Évolution journalière moyenne du NO2</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-8" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-8-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Évolution journalière moyenne de NO2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du NO2 (dioxyde d’azote) est plus élevée le Vendredi et l’est moins le Dimanche (<a href="#fig-8" class="quarto-xref">Figure&nbsp;8</a>).</li>
+</ul>
+</section>
+<section id="évolution-journalière-moyenne-du-c6h6" class="level3" data-number="9.2.3">
+<h3 data-number="9.2.3" class="anchored" data-anchor-id="évolution-journalière-moyenne-du-c6h6"><span class="header-section-number">9.2.3</span> Évolution journalière moyenne du C6H6</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-9" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-9-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Évolution journalière moyenne du C6H6
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du C6H6 (benzène) est plus élevée le Mardi et le Vendredi et l’est moins le Dimanche (<a href="#fig-9" class="quarto-xref">Figure&nbsp;9</a>).</li>
+</ul>
+</section>
+<section id="évolution-journalière-moyenne-des-nox" class="level3" data-number="9.2.4">
+<h3 data-number="9.2.4" class="anchored" data-anchor-id="évolution-journalière-moyenne-des-nox"><span class="header-section-number">9.2.4</span> Évolution journalière moyenne des NOx</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-10" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-10-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Évolution journalière moyenne des NOx
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne des NOx (oxydes d’azote) est plus élevée le Vendredi et l’est moins le Dimanche (<a href="#fig-10" class="quarto-xref">Figure&nbsp;10</a>).</li>
+</ul>
+</section>
+</section>
+<section id="évolution-mensuelle-moyenne-des-polluants" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="évolution-mensuelle-moyenne-des-polluants"><span class="header-section-number">9.3</span> Évolution mensuelle moyenne des polluants</h2>
+<section id="évolution-mensuelle-moyenne-du-co" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="évolution-mensuelle-moyenne-du-co"><span class="header-section-number">9.3.1</span> Évolution mensuelle moyenne du CO</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-11" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-11-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Évolution mensuelle moyenne du CO
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du CO (oxyde de carbone) est plus élevée en Octobre et en Décembre et l’est moins en Août (<a href="#fig-11" class="quarto-xref">Figure&nbsp;11</a>).</li>
+</ul>
+</section>
+<section id="évolution-mensuelle-moyenne-du-no2" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="évolution-mensuelle-moyenne-du-no2"><span class="header-section-number">9.3.2</span> Évolution mensuelle moyenne du NO2</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-12" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-12-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Évolution mensuelle moyenne du NO2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du NO2 (dioxyde d’azote) est plus élevée en Février et l’est moins en Août (<a href="#fig-12" class="quarto-xref">Figure&nbsp;12</a>).</li>
+</ul>
+</section>
+<section id="évolution-mensuelle-moyenne-du-c6h6" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="évolution-mensuelle-moyenne-du-c6h6"><span class="header-section-number">9.3.3</span> Évolution mensuelle moyenne du C6H6</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-13" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-13-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Évolution mensuelle moyenne du C6H6
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne du C6H6 (benzène) est plus élevée en Octobre et l’est moins en Août (<a href="#fig-13" class="quarto-xref">Figure&nbsp;13</a>).</li>
+</ul>
+</section>
+<section id="évolution-mensuelle-moyenne-du-nox" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="évolution-mensuelle-moyenne-du-nox"><span class="header-section-number">9.3.4</span> Évolution mensuelle moyenne du NOx</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-14" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rapport_files/figure-html/fig-14-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Évolution mensuelle moyenne des NOx
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>La concentration moyenne des NOx (oxydes d’azote) est plus élevée en Novembre et l’est moins en Août (<a href="#fig-14" class="quarto-xref">Figure&nbsp;14</a>).</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="comparaisons-des-concentrations-des-polluants-selon-différentes-périodes" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Comparaisons des concentrations des polluants selon différentes périodes</h1>
+<section id="jours-ouvrables-vs-week-end" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="jours-ouvrables-vs-week-end"><span class="header-section-number">10.1</span> Jours ouvrables vs week-end</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  type_jour    CO   NO2  C6H6   NOx
+  &lt;chr&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 semaine    2.36 118.  11.2   268.
+2 week-end   1.65  99.7  7.28  194.</code></pre>
+</div>
+</div>
+<p>Les concentrations des polluants sont globalement plus élevées en semaine (Lundi au Vendredi) qu’en weekend (Samedi et Dimanche), ce qui pourrait s’expliquer par le fort trafic routier pendant les jours ouvrables du au fait que les personnes se rendent à leur boulot.</p>
+</section>
+<section id="jour-vs-nuit" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="jour-vs-nuit"><span class="header-section-number">10.2</span> Jour vs nuit</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  periode    CO   NO2  C6H6   NOx
+  &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Jour     2.69 130.  13.2   307.
+2 Nuit     1.48  90.8  6.45  169.</code></pre>
+</div>
+</div>
+<p>Les concentrations des polluants sont globalement plus élevées en journée (6h à 22h) et moins la nuit, pouvant également s’expliquer par le fort trafic routier en journée.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="synthèse" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Synthèse</h1>
+<p>Les analyses révèlent que:</p>
+<ul>
+<li>les concentrations des polluants présentent deux pics: un en matinée, plus élevé (8h - 11h) et un en soirée (18h - 20h) ce qui pourrait s’expliquer par les trajets effectuées des domiciles aux lieux de travail et vers les écoles (le matin) ainsi que des lieux de travail et des écoles vers les domiciles (soir);</li>
+<li>les concentrations des polluants sont très faible aux environs de 3h - 6h.</li>
+<li>les concentrations des polluants sont globalement plus élevées en journée (6h à 22h) et moins la nuit, pouvant également s’expliquer par le fort trafic routier en journée;</li>
+<li>le très faible niveau des concentrations des polluants aux environs de 4h - 5h pourrait naturellement s’expliquer par un très faible trafic routier;</li>
+<li>les concentrations des polluants sont plus élevées les Vendredis et très faible les Dimanches;</li>
+<li>les concentrations des polluants sont globalement plus élevées pendant les jours ouvrables qu’en week-end (Samedi et Dimanche), ce qui pourrait s’expliquer par le fort trafic routier en semaine dues au fait que les personnes se rendent à leur boulot.</li>
+<li>les concentrations des polluants sont très faibles en Août.</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,786 @@
+---
+title: "Projet"
+author: "OZA Marie-Michel"
+format: html
+toc: true
+toc-location: left
+toc-depth: 4
+number-sections: true
+papersize: a4
+colorlinks: true
+toc-title: "Table des matières"
+fig-width: 7
+fig-height: 7
+---
+
+\newpage
+
+# Objectifs
+
+Produire une **analyse descriptive** de la qualité de l'air dans une ville italienne.
+
+Décrire l'évolution temporelle de la concentrations des polluants atmosphérique dans une ville italienne.
+
+# Informations sur la base de données {#sec-info-base}
+
+Contient les réponses d'un dispositif multi-capteurs de gaz déployé sur le terrain dans une ville italienne. Les moyennes horaires des réponses sont enregistrées ainsi que les concentrations de gaz de référence provenant d'un analyseur certifié. L'ensemble de données contient 9358 lignes (soit 9357 observations et une ligne pour les noms des variables) de réponses moyennées par heure provenant d'un réseau de 5 capteurs chimiques à oxyde métallique intégrés dans un appareil multisenseur chimique de qualité de l'air. L'appareil était situé sur le terrain dans une zone très polluée, au niveau de la route, dans une ville italienne. Les données ont été enregistrées de mars 2004 à février 2005 (soit un an), ce qui représente les plus longs enregistrements disponibles gratuitement de réponses de capteurs chimiques de qualité de l'air déployés sur le terrain. Les concentrations horaires moyennes de référence pour le CO, les hydrocarbures non méthaniques, le benzène, les oxydes d'azote totaux (NOx) et le dioxyde d'azote (NO2) ont été fournies par un analyseur certifié de référence situé au même endroit. Les valeurs manquantes sont indiquées par la valeur « -200 ». (<https://archive.ics.uci.edu/dataset/360/air+quality>)
+
+```{r}
+#| echo: false
+#| label: tbl-variables
+#| tbl-cap: "Description des variables du jeu de données"
+
+library(tibble)
+library(tinytable)
+
+# Création du data frame avec les 3 colonnes
+df_variables <- tribble(
+  ~`Nom de la variable`, ~Description, ~Unités,
+  "Date",          "Date de la mesure", "-",
+  "Time",          "Heure de la mesure", "-",
+  "CO(GT)",        "Concentration horaire moyenne réelle de CO (analyseur de référence)", "mg/m³",
+  "PT08.S1(CO)",   "Réponse horaire moyenne du capteur (ciblant nominalement le CO)", "-",
+  "NMHC(GT)",      "Concentration horaire moyenne réelle globale d'hydrocarbures non méthaniques (analyseur de référence)", "µg/m³",
+  "C6H6(GT)",      "Concentration horaire moyenne réelle de benzène (analyseur de référence)", "µg/m³",
+  "PT08.S2(NMHC)", "Réponse horaire moyenne du capteur (ciblant nominalement les NMHC)", "-",
+  "NOx(GT)",       "Concentration horaire moyenne réelle de NOx (analyseur de référence)", "ppb",
+  "PT08.S3(NOx)",  "Réponse horaire moyenne du capteur (ciblant nominalement les NOx)", "-",
+  "NO2(GT)",       "Concentration horaire moyenne réelle de NO2 (analyseur de référence)", "µg/m³",
+  "PT08.S4(NO2)",  "Réponse horaire moyenne du capteur (ciblant nominalement le NO2)", "-",
+  "PT08.S5(O3)",   "Réponse horaire moyenne du capteur (ciblant nominalement l'O3)", "-",
+  "T",             "Température", "°C",
+  "RH",            "Humidité relative", "%",
+  "AH",            "Humidité absolue", "-"
+)
+
+# Affichage avec tinytable (thème "striped" gère les lignes alternées sans bug)
+tt(df_variables, theme = "striped", width = c(0.5, 1.2, 0.1)) |> 
+  style_tt(i = 0, bold = TRUE) # On garde juste l'en-tête en gras
+```
+
+\newpage
+
+# Packages R utilisées
+
+- tibble
+
+- tinytable
+
+- here
+
+- knitr
+
+- tidyverse
+
+- janitor
+
+- DataExplorer
+
+```{r}
+#| include: false
+#| echo: false
+
+library(tibble)
+library(tinytable)
+library(here)
+library(knitr)
+library(tidyverse)
+library(janitor)
+library(DataExplorer)
+```
+
+```{r}
+#| echo: false
+#| include: false
+
+# Thème graphique
+theme_graphique <- theme_minimal() + 
+  theme(
+    plot.title = element_text(
+      size = 16,
+      face = "bold",
+      color = "black",
+      family = "serif"
+    ),
+    axis.title.x = element_text(
+      color = "black",
+      size = 14,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.title.y = element_text(
+      color = "black",
+      size = 14,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.text.x = element_text(
+      color = "black",
+      size = 11,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.text.y = element_text(
+      color = "black",
+      size = 10,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.line = element_line(
+      color = "black",
+      linewidth = 0.5
+    ),
+    axis.ticks = element_line(color = "black", linewidth = 0.8),
+    axis.ticks.length = unit(0.2, "cm")
+  )
+```
+
+# Importation des données et aperçu
+
+```{r}
+donnees_brutes <- read.csv2(here("data/AirQualityUCI.csv"))
+head(donnees_brutes)
+```
+
+# Première inspection
+
+```{r}
+str(donnees_brutes)
+```
+
+```{r}
+#| echo: false
+
+dimensions <- dim(donnees_brutes)
+cat(
+  "La base de données importée comporte",
+  dimensions[1],
+  "lignes et",
+  dimensions[2],
+  "colonnes"
+)
+```
+
+Les noms des colonnes/variables dans la base de données après importation ainsi que leur type (type de données dans R) sont présentés comme suit:
+
+```{r}
+#| echo: false
+
+data.frame(Variable = names(donnees_brutes), Type_R = unname(sapply(donnees_brutes, class)))
+```
+
+# Nettoyage
+
+```{r}
+#| include: false
+#| echo: false
+
+nb_na_var <- colSums(is.na(donnees_brutes))
+nb_na_var
+dimensions <- dim(donnees_brutes)
+cat(
+  "Il y a deux colonnes vides à savoir:",
+  paste(names(nb_na_var[nb_na_var == dimensions[1]]), collapse = " et ")
+)
+```
+
+Deux colonnes vides sont présentes dans la base de données due à la présence de point-virgules inutiles dans le fichier CSV importé comme l'on peut le constater sur la @fig-1
+
+```{r}
+#| echo: false
+#| label: fig-1
+#| fig-cap: "Visualisation du pourcentage de valeurs manquantes de chaque variable"
+
+plot_missing(donnees_brutes, ggtheme = theme_minimal() + 
+               theme_graphique
+)
+```
+
+Les variables nommées X et X.1 ont donc été supprimées car elles sont vides. Le jeu de données comporte maintenant 15 variables.
+
+**Aperçu :**
+
+```{r}
+#| echo: false
+
+donnees_nettoyees_1 <- donnees_brutes %>% select(-c("X", "X.1"))
+head(donnees_nettoyees_1)
+```
+
+Par ailleurs, selon les informations en lien avec le dataset UCI "Air Quality" (téléchargé via le lien [https://archive.ics.uci.edu/dataset/360/air+quality](https://archive.ics.uci.edu/dataset/360/air+quality,)), la base de données contient 9357 lignes ou observations. Cependant, l'inspection de la structure de cette même base dans R montre que cette base de données contient 9471 observations. Cela est due à la présence de plusieurs « point-virgules » inutiles dans le fichier CSV importé. Les lignes supplémentaires retrouvées (soit 114) une fois la base importée dans R comportent ainsi des valeurs manquantes (NA). Étant donnée qu'elle ne devrait pas en réalité faire partie de la base de données, elles ont été supprimées.
+
+```{r}
+#| echo: false
+#| include: false
+
+nrow(donnees_nettoyees_1) # nombre de lignes actuellement dans le dataset
+donnees_nettoyees_2 <- donnees_nettoyees_1[complete.cases(donnees_nettoyees_1), ]
+nrow(donnees_nettoyees_2) # nombre de lignes après suppression des lignes vides
+```
+
+Afin de faciliter les analyses, les noms des variables ont été transformer pour faciliter leur utilisation dans R. Ils se présentent désormais comme suit:
+
+```{r}
+#| echo: false
+#| include: false
+
+# Nettoyer les noms des variables
+names(donnees_nettoyees_2)
+donnees_nettoyees_3 <- clean_names(donnees_nettoyees_2)
+names(donnees_nettoyees_3)
+```
+
+```{r}
+#| echo: false
+
+data.frame(Ancien_nom = names(donnees_brutes %>% select(-c("X", "X.1"))),
+           Nouveau_nom = names(donnees_nettoyees_3))
+```
+
+Selon les informations à propos de la base de données, cette dernière contient 9357 lignes ou observations. Dans ce jeu de données les valeurs manquantes sont indiquées par la valeur « -200 » (voir @sec-info-base). Sur les 15 variables, 13 contiennent des valeurs «-200».
+
+```{r}
+#| echo: false
+#| include: false
+
+val_manquantes_avant <- colSums(
+  donnees_nettoyees_3 == -200 | 
+    donnees_nettoyees_3 == "-200"
+)
+val_manquantes_avant
+```
+
+```{r}
+#| echo: false
+data.frame(Variable = names(val_manquantes_avant),
+              Nombre_de_valeurs_200 =  unname(val_manquantes_avant))
+```
+
+```{r}
+#| echo: false
+#| include: false
+
+vars_a_nettoyees <- names(val_manquantes_avant[(val_manquantes_avant != 0)])
+donnees_nettoyees_4 <- donnees_nettoyees_3
+
+for (var in vars_a_nettoyees) {
+  donnees_nettoyees_4[[var]] <- ifelse(donnees_nettoyees_4[[var]] == -200,
+                                       NA,
+                                       donnees_nettoyees_4[[var]]
+  )
+}
+
+val_manquantes_apres <- colSums(
+  is.na(donnees_nettoyees_4)
+)
+
+verification <- val_manquantes_apres == val_manquantes_avant
+
+if (sum(verification) == length(verification)) {
+  cat("Le nombre de valeurs égales à -200 est identique à celui des valeurs NA actuelles")
+} else {
+  cat("Le nombre de valeurs égales à -200 n'est pas identique à celui des valeurs NA actuelles")
+}
+```
+
+Nous visualiserons le pourcentage de valeurs manquantes par variable après conversion des valeurs **«-200»** en **NA** (voir @fig-2).
+
+```{r}
+#| echo: false
+#| label: fig-2
+#| fig-cap: "Visualisation du pourcentage de valeurs manquantes de chaque variable"
+
+plot_missing(donnees_nettoyees_4, ggtheme = theme_minimal() + 
+               labs(x = "Nombre de valeurs manquantes", y = "Variables") + 
+               theme_graphique
+             )
+```
+
+En raison de son fort pourcentage de valeurs manquantes, la variable **«nmhc_gt»** est la seule variable de polluant n'ayant pas été analysée.
+
+# Création de la variable «datetime»
+
+Par ailleurs, d'après l'analyse de la structure de la base de données, les variables **«date»** et **«time»** sont présentement de type **«character»** alors qu'elles devraient normalement respectivement être de types «Date» et **«Period»** afin de faciliter les analyses temporelles. Elles ont donc été converti respectivement en types **«Date»** et **«Period»**. Par ailleurs, une variable **«datetime»** a été créée et est issue de la combinaison entre les variables **«date»** et **«time»**.
+
+## Aperçu avant corrections des types et création de la variable **«datetime»**
+
+```{r}
+#| echo: false
+
+head(donnees_nettoyees_4 %>% 
+       select(date, time))
+```
+
+```{r}
+#| echo: false
+#| include: false
+
+# Modification des types des variables «date» et «time»
+donnees_nettoyees_5 <- donnees_nettoyees_4
+donnees_nettoyees_5$date <- dmy(donnees_nettoyees_5$date)
+donnees_nettoyees_5$time <- hms(donnees_nettoyees_5$time)
+
+# Combinaison des variables «date» et «time»
+donnees_nettoyees_6 <- donnees_nettoyees_5
+donnees_nettoyees_6$datetime <- donnees_nettoyees_5$date + donnees_nettoyees_5$time
+```
+
+## Aperçu des données après corrections des types et création de la variable **«datetime»**
+
+```{r}
+#| echo: false
+
+head(donnees_nettoyees_6 %>% 
+       select(c(date, time, datetime)))
+```
+
+# Quelques indicateurs statistiques
+
+Les indicateurs statistiques concernées sont pour les variables quantitatives sont: le nombre de valeurs valides, le nombre de valeurs manquantes, la moyenne, la médiane, l'écart-type, le minimum et le maximum.
+
+```{r}
+#| echo: false
+ 
+resume_statistique <- function(x) {
+  resume <- data.frame(
+    Nb_valide = length(x) - sum(is.na(x)),
+    Nb_manquant = sum(is.na(x)),
+    Moyenne = round(mean(x, na.rm = TRUE), 2),
+    Mediane = round(median(x, na.rm = TRUE), 2),
+    Ecart_type = round(sd(x, na.rm = TRUE), 2),
+    Minimum = round(min(x, na.rm = TRUE), 2),
+    Maximum = round(max(x, na.rm = TRUE), 2)
+  )
+  return(resume)
+}  
+
+
+
+vars_num <- names(donnees_nettoyees_6 %>% select(-c("date", "time", "datetime")))
+resultat <- data.frame(Nb_valide = numeric(1), 
+                       Nb_manquant = numeric(1), 
+                       Moyenne = numeric(1), 
+                       Mediane = numeric(1), 
+                       Ecart_type  = numeric(1), 
+                       Minimum = numeric(1), 
+                       Maximum = numeric(1))
+
+for (var in vars_num) {
+  resultat_var <- resume_statistique(donnees_nettoyees_6[[var]]);
+  row.names(resultat_var) <- var
+  resultat <- rbind(resultat, resultat_var)
+  
+}
+resultat <- resultat[-1, ]
+resultat
+```
+
+\newpage
+
+# Évolution temporelle des polluants
+
+```{r}
+#| echo: false
+
+donnees_analyse_1 <- donnees_nettoyees_6 %>%
+  mutate(
+    heure   = hour(datetime),  
+    jour    = factor(wday(datetime, label = TRUE, week_start = 1), 
+                     labels = c("Lundi", "Mardi", "Mercredi", "Jeudi", 
+                                "Vendredi", "Samedi", "Dimanche")),  
+    mois    = factor(month(datetime, label = TRUE), 
+                     labels = c("Janvier", "Février", 
+                                "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", 
+                                "Septembre", "Octobre", "Novembre", "Décembre")),     
+    annee   = year(datetime)
+  )
+```
+
+## Évolution horaire moyenne des polluants
+
+### Évolution horaire moyenne du CO
+
+```{r}
+#| echo: false
+#| label: fig-3
+#| fig-cap: "Évolution horaire moyenne de CO"
+
+donnees_analyse_1 %>% 
+  group_by(heure) %>% 
+  summarise(co_moyen = mean(co_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = heure, y = co_moyen)) + 
+  geom_point(color = "blue", size = 3) +
+  geom_line(color = "blue", linewidth = 1) +
+  labs(
+    x = "Heures de la journée",
+    y = "Concentrations moyennes de CO (en mg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne du CO (monoxyde de carbone) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.
+
+- La concentration moyenne du CO (monoxyde de carbone) est particulièrement faible de 3h à 6h (@fig-3).
+
+### Évolution horaire moyenne du NO2
+
+```{r}
+#| echo: false
+#| label: fig-4
+#| fig-cap: "Évolution horaire moyenne de NO2"
+
+donnees_analyse_1 %>% 
+  group_by(heure) %>%  
+  summarise(no2_moyen = mean(no2_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = heure, y =no2_moyen)) + 
+  geom_point(color = "blue", size = 3) +
+  geom_line(color = "blue", linewidth = 1) +
+  labs(
+    x = "Heures de la journée",
+    y = "Concentrations moyennes de NO2 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) +
+  theme_graphique
+```
+
+- La concentration moyenne du NO2 (dioxyde d'azote) présente deux pics: un en matinée aux environs de 9h-11h et un autre pic plus élevé aux environs de 18h-20h.
+
+- La concentration moyenne du NO2 (dioxyde d'azote) est particulièrement faible de 4h à 5h (@fig-4).
+
+### Évolution horaire moyenne de C6H6
+
+```{r}
+#| echo: false
+#| label: fig-5
+#| fig-cap: "Évolution horaire moyenne de C6H6"
+
+donnees_analyse_1 %>% 
+  group_by(heure) %>%  
+  summarise(c6h6_moyen = mean(c6h6_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = heure, y =c6h6_moyen)) + 
+  geom_point(color = "blue", size = 3) +
+  geom_line(color = "blue", linewidth = 1) +
+  labs(
+    x = "Heures de la journée",
+    y = "Concentrations moyennes de C6H6 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne du C6H6 (benzène) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.
+
+- La concentration moyenne du C6H6 (benzène) est particulièrement faible de 3h-5h (@fig-5).
+
+### Évolution horaire moyenne des NOx
+
+```{r}
+#| echo: false
+#| label: fig-6
+#| fig-cap: "Évolution horaire moyenne des NOx"
+
+donnees_analyse_1 %>% 
+  group_by(heure) %>%  
+  summarise(nox_moyen = mean(n_ox_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = heure, y =nox_moyen)) + 
+  geom_point(color = "blue", size = 3) +
+  geom_line(color = "blue", linewidth = 1) +
+  labs(
+    x = "Heures de la journée",
+    y = "Concentrations moyennes des NOx (en ppb)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne des NOx (oxydes d'azote) présente deux pics: un en matinée aux environs de 8h-10h et un autre pic plus élevé aux environs de 18h-20h.
+
+- La concentration moyenne des NOx (oxydes d'azote) est particulièrement faible de 4h-5h (@fig-6).
+
+## Évolution journalière moyenne des polluants
+
+### Évolution journalière moyenne du CO
+
+```{r}
+#| echo: false
+#| label: fig-7
+#| fig-cap: "Évolution journalière moyenne de CO"
+
+donnees_analyse_1 %>% 
+  group_by(jour) %>% 
+  summarise(co_moyen = mean(co_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = jour, y = co_moyen, group = 1)) + 
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Jours de la semaine",
+    y = "Concentrations moyennes de CO (en mg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne du CO (monoxyde de carbone) est plus élevée le Vendredi et l'est moins le Dimanche (@fig-7).
+
+### Évolution journalière moyenne du NO2
+
+```{r}
+#| echo: false
+#| label: fig-8
+#| fig-cap: "Évolution journalière moyenne de NO2"
+
+donnees_analyse_1 %>% 
+  group_by(jour) %>%  
+  summarise(no2_moyen = mean(no2_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = jour, y =no2_moyen, group = 1)) + 
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Jours de la semaine",
+    y = "Concentrations moyennes de NO2 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne du NO2 (dioxyde d'azote) est plus élevée le Vendredi et l'est moins le Dimanche (@fig-8).
+
+### Évolution journalière moyenne du C6H6
+
+```{r}
+#| echo: false
+#| label: fig-9
+#| fig-cap: "Évolution journalière moyenne du C6H6"
+
+donnees_analyse_1 %>% 
+  group_by(jour) %>%  
+  summarise(c6h6_moyen = mean(c6h6_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = jour, y =c6h6_moyen, group = 1)) +  
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Jours de la semaine",
+    y = "Concentrations moyennes de C6H6 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne du C6H6 (benzène) est plus élevée le Mardi et le Vendredi et l'est moins le Dimanche (@fig-9).
+
+### Évolution journalière moyenne des NOx
+
+```{r}
+#| echo: false
+#| label: fig-10
+#| fig-cap: "Évolution journalière moyenne des NOx" 
+
+donnees_analyse_1 %>% 
+  group_by(jour) %>%  
+  summarise(nox_moyen = mean(n_ox_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = jour, y =nox_moyen, group = 1)) + 
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Jours de la semaine",
+    y = "Concentrations moyennes des NOx (en ppb)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique
+```
+
+- La concentration moyenne des NOx (oxydes d'azote) est plus élevée le Vendredi et l'est moins le Dimanche (@fig-10).
+
+## Évolution mensuelle moyenne des polluants
+
+### Évolution mensuelle moyenne du CO
+
+```{r}
+#| echo: false
+#| label: fig-11
+#| fig-cap: "Évolution mensuelle moyenne du CO"
+
+theme_graphique_mois <- theme_minimal() + 
+  theme(
+    plot.title = element_text(
+      size = 16,
+      face = "bold",
+      color = "black",
+      family = "serif"
+    ),
+    axis.title.x = element_text(
+      color = "black",
+      size = 14,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.title.y = element_text(
+      color = "black",
+      size = 14,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.text.x = element_text(
+      color = "black",
+      size = 11,
+      family = "serif",
+      face = "bold",
+      angle = 45,
+      hjust = 1
+    ),
+    axis.text.y = element_text(
+      color = "black",
+      size = 10,
+      face = "bold",
+      family = "serif"
+    ),
+    axis.line = element_line(
+      color = "black",
+      linewidth = 0.5
+    ),
+    axis.ticks = element_line(color = "black", linewidth = 0.8),
+    axis.ticks.length = unit(0.2, "cm")
+  )
+
+
+donnees_analyse_1 %>% 
+  group_by(mois) %>%  
+  summarise(co_moyen = mean(co_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = mois, y =co_moyen, group = 1)) + 
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Mois de l'année",
+    y = "Concentrations moyennes de CO (en mg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique_mois
+```
+
+- La concentration moyenne du CO (oxyde de carbone) est plus élevée en Octobre et en Décembre et l'est moins en Août (@fig-11).
+
+### Évolution mensuelle moyenne du NO2
+
+```{r}
+#| echo: false
+#| label: fig-12
+#| fig-cap: "Évolution mensuelle moyenne du NO2" 
+
+donnees_analyse_1 %>% 
+  group_by(mois) %>%  
+  summarise(no2_moyen = mean(no2_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = mois, y =no2_moyen, group = 1)) + 
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Mois de l'année",
+    y = "Concentrations moyennes de NO2 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) +
+  theme_graphique_mois
+```
+
+- La concentration moyenne du NO2 (dioxyde d'azote) est plus élevée en Février et l'est moins en Août (@fig-12).
+
+### Évolution mensuelle moyenne du C6H6
+
+```{r}
+#| echo: false
+#| label: fig-13
+#| fig-cap: "Évolution mensuelle moyenne du C6H6" 
+
+donnees_analyse_1 %>% 
+  group_by(mois) %>%  
+  summarise(c6h6_moyen = mean(c6h6_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = mois, y =c6h6_moyen, group = 1)) +  
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Mois de l'année",
+    y = "Concentrations moyennes de C6H6 (en µg/m³)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) + 
+  theme_graphique_mois
+```
+
+- La concentration moyenne du C6H6 (benzène) est plus élevée en Octobre et l'est moins en Août (@fig-13).
+
+### Évolution mensuelle moyenne du NOx
+
+```{r}
+#| echo: false
+#| label: fig-14
+#| fig-cap: "Évolution mensuelle moyenne des NOx"
+
+donnees_analyse_1 %>% 
+  group_by(mois) %>%  
+  summarise(nox_moyen = mean(n_ox_gt, na.rm = TRUE)) %>% 
+  ggplot(aes(x = mois, y =nox_moyen, group = 1)) +
+  geom_col(linewidth = 2, fill = "blue") +
+  labs(
+    x = "Mois de l'année",
+    y = "Concentrations moyennes des NOx (en ppb)",
+    caption = "Source: Vito, S. (2008). Air quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5060Z"
+  ) +
+  theme_graphique_mois
+```
+
+- La concentration moyenne des NOx (oxydes d'azote) est plus élevée en Novembre et l'est moins en Août (@fig-14).
+
+# Comparaisons des concentrations des polluants selon différentes périodes
+
+## Jours ouvrables vs week-end
+
+```{r}
+#| echo: false
+
+donnees_analyse_1 <- donnees_analyse_1 %>%
+  mutate(type_jour = 
+           ifelse(jour %in% c("Samedi", "Dimanche"),
+                  "week-end",
+                  "semaine")
+  )
+
+
+
+comparaison_type_jour <- donnees_analyse_1 %>% 
+  group_by(type_jour) %>% 
+  summarise(CO = mean(co_gt, na.rm = TRUE),
+            NO2 = mean(no2_gt, na.rm = TRUE),
+            C6H6 = mean(c6h6_gt, na.rm = TRUE),
+            NOx = mean(n_ox_gt, na.rm = TRUE)) 
+comparaison_type_jour
+```
+
+Les concentrations des polluants sont globalement plus élevées en semaine (Lundi au Vendredi) qu'en weekend (Samedi et Dimanche), ce qui pourrait s'expliquer par le fort trafic routier pendant les jours ouvrables du au fait que les personnes se rendent à leur boulot.
+
+## Jour vs nuit
+
+```{r}
+#| echo: false
+
+donnees_analyse_1 <- donnees_analyse_1 %>%
+  mutate(periode = 
+           ifelse(heure >= 8 & heure <= 20, "Jour", "Nuit")
+  )
+
+
+
+comparaison_periode <- donnees_analyse_1 %>% 
+  group_by(periode) %>% 
+  summarise(CO = mean(co_gt, na.rm = TRUE),
+            NO2 = mean(no2_gt, na.rm = TRUE),
+            C6H6 = mean(c6h6_gt, na.rm = TRUE),
+            NOx = mean(n_ox_gt, na.rm = TRUE)) 
+comparaison_periode
+```
+
+Les concentrations des polluants sont globalement plus élevées en journée (6h à 22h) et moins la nuit, pouvant également s'expliquer par le fort trafic routier en journée.
+
+\newpage
+
+# Synthèse
+
+Les analyses révèlent que:
+
+- les concentrations des polluants présentent deux pics: un en matinée, plus élevé (8h - 11h) et un en soirée (18h - 20h) ce qui pourrait s'expliquer par les trajets effectuées des domiciles aux lieux de travail et vers les écoles (le matin) ainsi que des lieux de travail et des écoles vers les domiciles (soir);
+- les concentrations des polluants sont très faible aux environs de 3h - 6h.
+- les concentrations des polluants sont globalement plus élevées en journée (6h à 22h) et moins la nuit, pouvant également s'expliquer par le fort trafic routier en journée;
+- le très faible niveau des concentrations des polluants aux environs de 4h - 5h pourrait naturellement s'expliquer par un très faible trafic routier;
+- les concentrations des polluants sont plus élevées les Vendredis et très faible les Dimanches;
+- les concentrations des polluants sont globalement plus élevées pendant les jours ouvrables qu'en week-end (Samedi et Dimanche), ce qui pourrait s'expliquer par le fort trafic routier en semaine dues au fait que les personnes se rendent à leur boulot.
+- les concentrations des polluants sont très faibles en Août.
