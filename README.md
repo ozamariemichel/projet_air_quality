@@ -7,8 +7,7 @@ Après nettoyage des données (gestion des valeurs manquantes, création de vari
 - les variations jours ouvrables/week-end;
 - et les variations jour/nuit.
 
-Les données révèlent un pic de pollution le matin (8h-10h) et un pic plus élevé en soirée (18h-20h). Le trafic routier est le principal suspect. 
-La pollution est plus élevée pendant les jours ouvrables (avec un pic plus élevé les vendredis) et beaucoup plus faible le week-end (très faible le dimanche).
+Les données révèlent un pic de pollution le matin (8h-10h) et un pic plus élevé en soirée (18h-20h). Le trafic routier est le principal suspect. La pollution est plus élevée pendant les jours ouvrables (avec un pic plus élevé les vendredis) et beaucoup plus faible le week-end (très faible le dimanche) ([Rapport](outpouts/rapport.pdf))
 
 
 Le code complet, les figures et le rapport sont disponibles sur mon GitHub : 
