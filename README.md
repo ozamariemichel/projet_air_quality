@@ -10,5 +10,26 @@ Après nettoyage des données (gestion des valeurs manquantes, création de vari
 Les données révèlent un pic de pollution le matin (8h-10h) et un pic plus élevé en soirée (18h-20h). Le trafic routier est le principal suspect. La pollution est plus élevée pendant les jours ouvrables (avec un pic plus élevé les vendredis) et beaucoup plus faible le week-end (très faible le dimanche) ([Rapport](outpouts/rapport.pdf))
 
 
+projet_air_quality/
+├── [data/](data)
+├── [scripts/](scripts)
+├── outputs/
+│   ├── [figures/](outputs/figures)
+└── README.md
+
+data/raw/ : données brutes (lecture seule).
+
+data/processed/ : données nettoyées.
+
+scripts/ : scripts R numérotés et commentés.
+
+output/figures/ : figures exportées.
+
+output/tables/ : tableaux exportés.
+
+rapport/ : fichier Rmd/Qmd et rapport final.
+
+README.md : description du projet, comment reproduire, résultats clés.
+
 Le code complet, les figures et le rapport sont disponibles sur mon GitHub : 
 #DataAnalysis #RStats #AirQuality #DataScience #Portfolio #Statistique #Quarto
